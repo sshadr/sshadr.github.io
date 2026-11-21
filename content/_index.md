@@ -71,7 +71,7 @@ ticker_text: "Open to collaborate on challenging projects!"
 #   tag:  optional pill on the right, e.g. "Best Paper"
 news:
   - date: "2026"
-    text: '🏆 Thrilled that <span class="paper-abbrev"><a href="https://neural-radiative-transfer.mpi-inf.mpg.de/">Volumetric Inverse Rendering via Neural Radiative Transfer</a></span> won the <span class="award-highlight">Best Paper Award</span> at <span class="venue-red"><em>EGSR ''26</em></span>!'
+    text: '🏆 Thrilled that our paper <span class="paper-abbrev"><a href="https://neural-radiative-transfer.mpi-inf.mpg.de/">Volumetric Inverse Rendering via Neural Radiative Transfer</a></span> won the <span class="award-highlight">Best Paper Award</span> at <span class="venue-red"><em>EGSR ''26</em></span>!'
     tag: Best Paper
   - date: "Apr 2026"
     text: '🎓 Excited to start my PhD with Prof. <a href="https://justusthies.github.io">Justus Thies</a> at TU Darmstadt!'

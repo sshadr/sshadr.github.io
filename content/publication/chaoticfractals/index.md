@@ -40,7 +40,7 @@ Paper:
   - venue: Computer Graphics Forum (Eurographics 2025)
     url: "https://eg25.cs.ucl.ac.uk/main/home.html"
 
-award: "Best Paper Candidate"
+award: "Top 10%"
 
 buttons:
   - name: PDF
