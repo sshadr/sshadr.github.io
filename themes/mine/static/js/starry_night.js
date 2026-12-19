@@ -216,14 +216,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const h = dockW * Math.cos(TILT_DOCK) * GLOW;
       dock = { x: contentLeft / 2, y: Math.max(navBottom + EDGE + h / 2, vh * 0.32), w: dockW };
     }
-    // Starting spot under the photo, between the photo and the News section (document coordinates)
+    // Starting spot under the photo and its link buttons, above the Previously strip (or News)
     let start = null;
     if (photo && news) {
-      const pr = photo.getBoundingClientRect(), nr = news.getBoundingClientRect();
+      const pr = photo.getBoundingClientRect();
+      const nr = (document.querySelector('.past-panel') || news).getBoundingClientRect();
+      const colBottom = photo.parentElement.lastElementChild.getBoundingClientRect().bottom; // last panel, not the column's empty padding
       const stacked = pr.left + pr.width / 2 > window.innerWidth * 0.4; // phone layout: photo centred above the text
       if (!stacked) {
         const w = pr.width * 0.8;
-        start = { x: pr.left + pr.width / 2, y: (pr.bottom + nr.top) / 2 + window.scrollY, w, h: w * Math.cos(TILT) * GLOW + 20 };
+        start = { x: pr.left + pr.width / 2, y: (colBottom + nr.top) / 2 + window.scrollY, w, h: w * Math.cos(TILT) * GLOW + 20 };
       }
     }
     layout = { dock, start, navBottom };

@@ -1,0 +1,24 @@
+{{ with .Params.specialization }}
+{{/* Glass panel in the intro. Each pill opens into a card on hover or keyboard focus,
+     floating over what is below so nothing shifts (always open on touch screens). */}}
+<div class="glass-panel spec-panel" id="specialization">
+    <span class="past-label">{{ .title | default "Specialization" }}</span>
+    <div class="spec-grid">
+        {{ range .areas }}
+        <div class="spec-card" tabindex="0">
+            <div class="spec-pill">
+                <div class="spec-head">
+                    <i class="fas fa-{{ .icon }} spec-icon" aria-hidden="true"></i>
+                    <h3 class="spec-name">{{ .name }}</h3>
+                </div>
+                <div class="spec-body">
+                    <ul class="spec-topics">
+                        {{ range .topics }}<li>{{ . }}</li>{{ end }}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

@@ -33,12 +33,19 @@
     --glass-bg: rgba(20, 20, 20, 0.6);
     --glass-border: rgba(255, 255, 255, 0.1);
     --glass-blur: 12px;
+
+    /* Hover glow (after juliusuberall.com): a soft halo in the hover colour, brighter when pressed */
+    --glow-orange: 0 0 22px 2px rgba(255, 128, 0, 0.24);
+    --glow-orange-active: 0 0 24px 4px rgba(255, 128, 0, 0.4);
+    --glow-aqua: 0 0 18px 2px rgba(112, 224, 215, 0.26);
+    --glow-aqua-active: 0 0 20px 4px rgba(112, 224, 215, 0.42);
     --card-radius: 12px;
 
     /* Typography */
-    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Lexend throughout: built for easy reading, generous spacing (labels included, no separate mono) */
+    --font-main: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-heading: var(--font-main);
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-mono: var(--font-main);
 
     /* Text-on-accent, glows, and glass-dock surfaces */
     --on-accent-text: #000;
@@ -64,7 +71,7 @@
 
 html {
     font-family: var(--font-main);
-    font-size: 16.5px;
+    font-size: 15.5px;
     line-height: 1.65;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
@@ -275,7 +282,7 @@ img {
 /* Short equation as the logo: ∫⟨G, V⟩ */
 .brand-mark {
     display: inline-block;
-    font-size: 19px;
+    font-size: 17px;
     line-height: 1;
     white-space: nowrap;
     transition: transform 0.22s cubic-bezier(.2, .7, .2, 1);
@@ -286,7 +293,7 @@ img {
 }
 
 .brand-name {
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: 0.2px;
 }
 
@@ -302,7 +309,7 @@ img {
 .nav-link {
     color: var(--text-muted);
     font-weight: 500;
-    font-size: 14.5px;
+    font-size: 13.5px;
     white-space: nowrap;
 }
 
@@ -406,10 +413,9 @@ img {
 /* Small uppercase section label (News, Publications, Projects) */
 .section-eyebrow {
     font-family: var(--font-mono);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--marker);
     margin: 0 0 22px;
     padding: 0;
@@ -435,7 +441,8 @@ img {
 }
 
 .hero-photo {
-    padding-top: 54px;
+    padding-top: 4px;
+    padding-bottom: 110px; /* room for the yin-yang platform under the column */
 }
 
 .avatar {
@@ -451,8 +458,16 @@ img {
 
 /* Bio: a step smaller than niladridutt.com, with airier lines */
 .lede {
-    font-size: 16px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.75;
+    text-align: justify;
+    /* Light grey body, as on juliusuberall.com; links and bold names stay bright */
+    font-weight: 300;
+    color: #b8b8b8;
+}
+
+.lede a {
+    font-weight: 400; /* names and places a step heavier than the light text */
 }
 
 .lede p {
@@ -460,7 +475,7 @@ img {
 }
 
 .lede p + p {
-    font-size: 15.5px;
+    font-size: 14px;
 }
 
 /* Key topics in the bio stand out in white, a touch lighter than full bold */
@@ -510,25 +525,25 @@ img {
 
 .name-panel .tagline {
     margin: 0;
-    font-size: 17px;
+    font-size: 15.5px;
 }
 
 /* "Previously": institution logos. White silhouettes at rest so the three logos match;
    each shows its own colours on hover. */
+/* Full-width strip under the intro: label, then the logos in one row */
 .past-panel {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 22px;
-    padding: 12px 18px;
+    gap: 12px 28px;
+    margin-top: 28px;
+    padding: 14px 20px;
 }
 
 .past-label {
     font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 400;
     color: var(--marker);
 }
 
@@ -536,7 +551,9 @@ img {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 26px;
+    flex: 1;
+    justify-content: space-around;
+    gap: 12px 32px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -567,24 +584,25 @@ img {
     }
 }
 
+/* Icon-only link buttons in one row under the photo (name shows on hover) */
 .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 14px;
 }
 
 .link-btn {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 7px 13px;
+    justify-content: center;
+    height: 34px;
     border-radius: 9px;
     font-size: 14px;
-    font-weight: 500;
     color: var(--text-main);
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--btn-border);
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .link-btn i {
@@ -596,6 +614,11 @@ img {
     color: var(--text-main);
     border-color: var(--accent);
     transform: translateY(-1px);
+    box-shadow: var(--glow-aqua);
+}
+
+.link-btn:active {
+    box-shadow: var(--glow-aqua-active);
 }
 
 .link-btn:hover i {
@@ -626,7 +649,11 @@ img {
 .pub:hover {
     border-color: var(--marker);
     transform: translateY(-2px);
-    box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+    box-shadow: var(--glow-orange), 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+.pub:active {
+    box-shadow: var(--glow-orange-active), 0 20px 50px -30px rgba(0, 0, 0, 0.9);
 }
 
 .pub-thumb {
@@ -663,7 +690,7 @@ img {
 }
 
 .pub-title {
-    font-size: 16.5px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1.35;
     margin: 0 0 6px;
@@ -679,7 +706,7 @@ img {
 
 /* Author line: co-authors soft grey, your own name bright and bold */
 .authors {
-    font-size: 13.5px;
+    font-size: 12.5px;
     line-height: 1.55;
     color: var(--author-color);
     margin: 0 0 10px;
@@ -700,7 +727,7 @@ img {
 .pub-links a,
 .pub-links button {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     line-height: 1.5;
     color: var(--btn-text);
     background: transparent;
@@ -708,18 +735,24 @@ img {
     border-radius: 7px;
     padding: 3px 9px;
     cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .pub-links a:hover,
 .pub-links button:hover {
     color: var(--accent);
     border-color: var(--accent);
+    box-shadow: var(--glow-aqua);
+}
+
+.pub-links a:active,
+.pub-links button:active {
+    box-shadow: var(--glow-aqua-active);
 }
 
 /* --- Service: one glass row per area, label | venues --- */
 .service-intro {
-    font-size: 15.5px;
+    font-size: 14px;
     color: var(--text-muted);
     margin: 0 0 16px;
 }
@@ -741,12 +774,12 @@ img {
     border: 1px solid var(--glass-border);
     border-radius: 11px;
     background: var(--glass-bg);
-    font-size: 14.5px;
+    font-size: 13.5px;
 }
 
 .svc-cat {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     letter-spacing: 0.04em;
     color: var(--accent);
 }
@@ -762,6 +795,157 @@ img {
     }
 }
 
+/* --- Specialization: panel of pills in the intro, after juliusuberall.com --- */
+.spec-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 18px 14px;
+    position: relative;
+    z-index: 2; /* opened cards float above the panels below */
+}
+
+.spec-grid {
+    --spec-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --spec-time: 0.4s;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.spec-card {
+    outline: none;
+}
+
+.spec-pill {
+    padding: 7px 13px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color var(--spec-time) var(--spec-ease),
+        border-radius var(--spec-time) var(--spec-ease),
+        background-color var(--spec-time) var(--spec-ease),
+        box-shadow var(--spec-time) var(--spec-ease);
+}
+
+.spec-card:hover .spec-pill,
+.spec-card:focus-visible .spec-pill {
+    border-color: var(--marker);
+    box-shadow: var(--glow-orange);
+}
+
+.spec-card:active .spec-pill {
+    box-shadow: var(--glow-orange-active);
+}
+
+.spec-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.spec-icon {
+    width: 14px;
+    font-size: 12.5px;
+    text-align: center;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.spec-card:nth-child(3n+1) .spec-icon { color: var(--eq-graphics); }
+.spec-card:nth-child(3n+3) .spec-icon { color: var(--eq-vision); }
+
+.spec-name {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    margin: 0;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Height animates via grid rows (0fr -> 1fr): smooth, no max-height guess */
+.spec-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    padding-top: 4px;
+}
+
+.spec-topics {
+    min-height: 0;
+    overflow: hidden;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 23px; /* lines up with the title */
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--author-color);
+}
+
+.spec-topics li::before {
+    content: "+";
+    color: var(--text-muted);
+    margin-right: 8px;
+}
+
+/* With a mouse: round pills whose cards open over the content below */
+@media (hover: hover) {
+    /* Each slot keeps the closed height; the pill inside grows out of it */
+    .spec-card {
+        position: relative;
+        height: 36px;
+    }
+
+    .spec-pill {
+        position: absolute;
+        inset: 0 0 auto 0;
+        /* Exactly half the closed height (20px text + 2 x 7px padding + borders),
+           so the radius shrinks from the first frame instead of jumping at the end */
+        border-radius: 18px;
+    }
+
+    .spec-card:hover,
+    .spec-card:focus-visible {
+        z-index: 1;
+    }
+
+    .spec-card:hover .spec-pill,
+    .spec-card:focus-visible .spec-pill {
+        border-radius: 10px;
+        background-color: #1f1e1e; /* opaque: it covers what is below */
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), var(--glow-orange);
+    }
+
+    .spec-card:active .spec-pill {
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), var(--glow-orange-active);
+    }
+
+    .spec-body {
+        grid-template-rows: 0fr;
+        padding-top: 0;
+        opacity: 0;
+        transition: grid-template-rows var(--spec-time) var(--spec-ease),
+            padding-top var(--spec-time) var(--spec-ease),
+            opacity var(--spec-time) var(--spec-ease);
+    }
+
+    .spec-card:hover .spec-body,
+    .spec-card:focus-visible .spec-body {
+        grid-template-rows: 1fr;
+        padding-top: 4px;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .spec-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* --- Footer --- */
 .site-footer {
     max-width: var(--maxw);
@@ -769,7 +953,7 @@ img {
     padding: 30px 24px 50px;
     border-top: 1px solid var(--glass-border);
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 14px;
     text-align: center;
     position: relative;
     z-index: 2;
@@ -803,10 +987,11 @@ img {
         width: min(210px, 70vw);
         justify-self: center;
         padding-top: 0;
+        padding-bottom: 0;
     }
 
     .lede {
-        font-size: 15.5px;
+        font-size: 14.5px;
     }
 
     .pub {
@@ -819,7 +1004,7 @@ img {
     }
 
     .pub-title {
-        font-size: 16px;
+        font-size: 14.5px;
     }
 }
 
@@ -935,7 +1120,7 @@ img {
 .venue-link {
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 400;
     letter-spacing: 0.03em;
     line-height: 1.35;
@@ -999,7 +1184,7 @@ img {
 
 /* Name at the top of the About section */
 .name {
-    font-size: clamp(26px, 4.5vw, 34px);
+    font-size: clamp(26px, 4vw, 31px);
     line-height: 1.05;
     letter-spacing: -0.01em;
     margin-bottom: 10px;
@@ -1056,11 +1241,11 @@ img {
 /* Slightly smaller type on phones */
 @media (max-width: 720px) {
     html {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .venue-link {
-        font-size: 12px;
+        font-size: 11px;
     }
 }
 
@@ -1077,47 +1262,62 @@ img {
     list-style: none;
     margin: 0;
     padding: 4px 4px 4px 0;
-    max-height: 300px;
+    max-height: 226px;
     overflow-y: auto;
-    background: var(--glass-bg);
+    /* Dark at the top, lifting towards the bottom (after juliusuberall.com) */
+    background: linear-gradient(to top, rgba(46, 44, 44, 0.85), rgba(12, 11, 11, 0.85));
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
     border: 1px solid var(--glass-border);
     border-radius: var(--card-radius);
-    scrollbar-width: thin;
-    scrollbar-color: var(--glass-border) transparent;
     outline: none;
+}
+
+/* Firefox: thin scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+    .news-list {
+        scrollbar-width: thin;
+        scrollbar-color: var(--text-muted) transparent;
+    }
 }
 
 .news-list:focus-visible {
     border-color: var(--accent);
 }
 
+/* Thin rounded scrollbar kept clear of the rounded corners */
 .news-list::-webkit-scrollbar {
-    width: 9px;
+    width: 10px;
+}
+
+.news-list::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: var(--card-radius);
 }
 
 .news-list::-webkit-scrollbar-thumb {
-    background: var(--glass-border);
-    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.28);
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background-clip: padding-box;
 }
 
 .news-list::-webkit-scrollbar-thumb:hover {
-    background: var(--text-muted);
+    background-color: rgba(255, 255, 255, 0.5);
 }
 
 .news-list li {
     display: grid;
-    grid-template-columns: 90px 1fr;
-    gap: 16px;
+    grid-template-columns: 80px 1fr;
+    gap: 14px;
     align-items: baseline;
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--glass-border);
+    padding: 11px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     text-align: left;
 }
 
 .news-list li.has-tag {
-    grid-template-columns: 90px 1fr auto;
+    grid-template-columns: 80px 1fr auto;
 }
 
 .news-list li:last-child {
@@ -1126,14 +1326,15 @@ img {
 
 .news-date {
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--text-muted);
     white-space: nowrap;
 }
 
 .news-body {
     color: var(--text-main);
-    font-size: 15px;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 /* Oval pill label, used for news tags and publication awards */
@@ -1219,4 +1420,99 @@ img {
 .award-highlight {
     color: var(--award-color);
     font-weight: bold;
+}
+
+/* --- Phone polish (kept last so it wins over the rules above) --- */
+@media (max-width: 720px) {
+    /* Justified text leaves big gaps between words on narrow screens */
+    .lede {
+        text-align: left;
+    }
+
+    /* Wider column under the photo so the link buttons are easy to tap */
+    .hero-photo {
+        width: min(320px, 100%);
+    }
+
+    .hero-photo .avatar {
+        width: min(210px, 70vw);
+        margin: 0 auto;
+    }
+
+    .link-btn {
+        height: 40px;
+    }
+
+    .navbar-toggler {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    /* Previously: label on top, logos in a wrapping row */
+    .past-panel {
+        margin-top: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .past-logos {
+        flex: none;
+        justify-content: flex-start;
+        gap: 14px 24px;
+    }
+
+    /* Wide thumbnails instead of tall squares, so the list is not endless */
+    .pub-thumb {
+        max-width: none;
+        aspect-ratio: 16 / 9;
+    }
+
+    .pub-thumb img {
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .pub-links a,
+    .pub-links button {
+        padding: 6px 12px;
+    }
+
+    .venue-link {
+        font-size: 11.5px;
+    }
+}
+
+/* Touch screens: pills stay closed and open when tapped (tap elsewhere to close) */
+@media (hover: none) {
+    .spec-pill {
+        border-radius: 18px;
+    }
+
+    .spec-card:focus .spec-pill,
+    .spec-card:focus-within .spec-pill {
+        border-radius: 10px;
+        border-color: var(--marker);
+    }
+
+    .spec-body {
+        grid-template-rows: 0fr;
+        padding-top: 0;
+        opacity: 0;
+        transition: grid-template-rows var(--spec-time) var(--spec-ease),
+            padding-top var(--spec-time) var(--spec-ease),
+            opacity var(--spec-time) var(--spec-ease);
+    }
+
+    .spec-card:focus .spec-body,
+    .spec-card:focus-within .spec-body {
+        grid-template-rows: 1fr;
+        padding-top: 4px;
+        opacity: 1;
+    }
+
+    .spec-card {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
 }

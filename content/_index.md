@@ -89,6 +89,36 @@ news:
 
 # publications should just create a publications.yaml file in data and use it everywhere
 
+# Specialization panel in the intro. icon is a Font Awesome solid icon name.
+specialization:
+  title: Specialization
+  areas:
+    - name: Multimodal AI
+      icon: robot
+      topics:
+        - Vision-language models (VLMs)
+        - Agentic pipelines
+        - Multimodal reasoning
+    - name: Neural Representations
+      icon: wave-square
+      topics:
+        - Neural fields
+        - Signal processing
+        - Multi-scale methods
+    - name: 3D Reconstruction
+      icon: cube
+      topics:
+        - Inverse problems
+        - Scene representations
+        - Appearance & geometry
+        - Differentiable pipelines
+    - name: Generative Models
+      icon: wand-magic-sparkles
+      topics:
+        - Image/Video synthesis
+        - 3D generation
+        - Controllable generation
+
 # Service section. Each area gets a row; list its venues in order.
 # An optional intro: line above the rows adds a sentence before them; title: renames the section;
 # award: true colours a row's label gold.
@@ -108,6 +138,6 @@ service:
 ---
 Hi! I am a PhD student at TU Darmstadt, advised by Prof. [Justus Thies](https://justusthies.github.io).
 
-Before that, I did my Master's at Saarland University and research at the [Max Planck Institute for Informatics](https://www.mpi-inf.mpg.de/home), advised by Dr. [Thomas Leimkühler](https://people.mpi-inf.mpg.de/~tleimkue/). I have also been fortunate to work with and be mentored by Prof. [Tobias Ritschel](https://www.homepages.ucl.ac.uk/~ucactri/), Prof. [Karol Myszkowski](https://people.mpi-inf.mpg.de/~karol/), and Prof. [Hans-Peter Seidel](https://people.mpi-inf.mpg.de/~hpseidel/). I am grateful for early mentorship from Prof. [Chandra Sekhar Seelamantula](https://spectrum.ee.iisc.ac.in/) and Dr. Harish Kumar at the Indian Institute of Science.
+Before that, I did my Master's at Saarland University and research at the [Max Planck Institute for Informatics](https://www.mpi-inf.mpg.de/home) in the [ISMaeL](https://ismael.mpi-inf.mpg.de/) group, advised by Prof. [Thomas Leimkühler](https://visrep.rwth-aachen.de/person/1/). I have also been fortunate to work with and be mentored by Prof. [Tobias Ritschel](https://www.homepages.ucl.ac.uk/~ucactri/), Prof. [Karol Myszkowski](https://people.mpi-inf.mpg.de/~karol/), and Prof. [Hans-Peter Seidel](https://people.mpi-inf.mpg.de/~hpseidel/). I am grateful for early mentorship from Prof. [Chandra Sekhar Seelamantula](https://spectrum.ee.iisc.ac.in/) and Dr. Harish Kumar at the Indian Institute of Science.
 
 <!-- <span style="color:#ffd000;"><em>Always excited to collaborate on challenging projects, and open to internship opportunities starting late 2027!</em></span> -->
